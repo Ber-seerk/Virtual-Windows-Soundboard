@@ -4,8 +4,19 @@
 #include <Windows.h>
 #include <iostream>
 
+#include "Audio.hpp"
+
 int main()
 {
+    auto& audio_ctx = AudioContext::Get();
+
+    for (auto& i : audio_ctx.GetPlaybackInfos()) {
+        std::cout << i.name << '\n';
+    }
+    for (auto& i : audio_ctx.GetCaptureInfos()) {
+        std::cout << i.name << '\n';
+    }
+
     // Register CTRL + F1
     if (!RegisterHotKey(
         nullptr,
